@@ -30,7 +30,7 @@ unless the fix reveals durable project knowledge.
 
 ## Current Planning State
 
-Active: [Open source, single-user, desktop app](features/open-source-desktop.md) (2026-12-14).
+Active: [Open source, single-user, desktop app](features/open-source-desktop.md) (2026-12-14); [PRD writing quality](features/prd-writing-quality.md) (2026-12-15).
 
 ## Completed Plans
 

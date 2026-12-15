@@ -50,3 +50,12 @@ refactors. If this file becomes hard to scan, summarize older entries into `log-
   (`.dockerignore` already excluded `data`).
 - Git history scan: no real secrets, only placeholders. History does contain third-party
   `.opencode/` skill files; check their licenses or start a fresh history before publishing.
+
+## 2026-12-15: PRD writing quality (anti-slop prompts)
+
+- Prompt audit and fix: [plans/features/prd-writing-quality.md](plans/features/prd-writing-quality.md).
+  Section, refine, and review prompts now share `WRITING_RULES` (no preamble/recap, must/must not,
+  banned untestable adjectives and inflated words, no em dashes, no decorative bold).
+- Decision: a number the user did not give is allowed only as a tagged `[ASSUMPTION: ...]`.
+- User Stories no longer carry Gherkin (Acceptance Scenarios own it) and get P1/P2/P3 priority;
+  FRs no longer carry data notes (Key Entities owns them).

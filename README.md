@@ -70,7 +70,7 @@ App terikat ke `127.0.0.1:3000`. Untuk akses dari internet, pasang HTTPS di depa
 |---|---|
 | Ringkasan Masalah | Masalah, siapa penggunanya, kenapa penting sekarang |
 | Tujuan & Non-Tujuan | Sasaran produk, dan apa yang sengaja tidak dikerjakan |
-| Cerita Pengguna | Skenario "sebagai [peran], saya ingin [tujuan]" + kriteria Gherkin |
+| Cerita Pengguna | Skenario "sebagai [peran], saya ingin [tujuan]", diberi prioritas P1/P2/P3 |
 | Skenario Penerimaan | Skenario uji per fitur: kondisi awal, aksi, hasil yang diharapkan |
 | Kebutuhan Fungsional | Kemampuan wajib, bernomor (FR-1, FR-2, …) |
 | Entitas Utama | Hal penting yang harus diingat aplikasi dan atributnya |

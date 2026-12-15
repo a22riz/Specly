@@ -64,7 +64,7 @@ assert.match(plan, /"roles"/, "terminology lists canonical roles");
 assert.match(plan, /"glossary"/, "terminology carries a glossary");
 
 const dr = buildDecisionsRefinePrompt(
-  "Decisions:\n- Pembayaran — chosen: Transfer (recommended: Transfer; options: Transfer, QRIS)",
+  "Decisions:\n- Pembayaran, chosen: Transfer (recommended: Transfer; options: Transfer, QRIS)",
   "jadikan QRIS",
 );
 assert.match(dr, /decisions/);
@@ -90,4 +90,38 @@ assert.match(rev, /Terminology|canonical name/i, "review prompt carries the cano
 assert.match(rev, /App Playbook/, "review prompt carries the playbook");
 assert.match(rev, /### Key Entities\n\| Item \| x \|/, "review prompt inlines the section content");
 assert.doesNotMatch(rev, /### Goals\n_Belum diisi_/, "empty sections are listed as empty, not inlined");
+// Anti-slop writing rules reach every prompt that writes or judges document content.
+for (const p of [sec, ref, rev]) {
+  assert.match(p, /Writing rules/, "prompt carries the writing rules");
+  assert.match(p, /"must" or "must not"/, "requirements use must / must not");
+  assert.match(p, /user-friendly/, "untestable adjectives are named");
+  assert.match(p, /leverage/, "inflated vocabulary is named");
+  assert.match(p, /\[ASSUMPTION: common target/, "invented numbers must be tagged");
+}
+assert.match(rev, /Specific and testable/, "review rubric checks vague requirements");
+assert.match(rev, /filler sentence/, "review may strip filler under a Writing rule");
+assert.match(dp, /Tentu!/, "discovery bans chatbot openers in say");
+
+// Section instructions: no duplicated content, no contradiction with "do not ask questions".
+const byKey = Object.fromEntries(PRD_SECTIONS.map((s) => [s.key, s.aiPrompt]));
+assert.match(byKey["prd.stories"], /Do not write Given\/When\/Then here/, "stories leave Gherkin to acceptance");
+assert.doesNotMatch(byKey["prd.stories"], /Ask about/i, "stories prompt never asks questions");
+assert.doesNotMatch(byKey["prd.functional"], /Data to store/, "entities own the data fields, not FRs");
+assert.match(byKey["prd.success"], /ASSUMPTION/, "success targets are tagged when assumed");
+assert.match(byKey["prd.nonfunctional"], /ASSUMPTION/, "NFR thresholds are tagged when assumed");
+assert.doesNotMatch(byKey["prd.glossary"], /conversation/, "glossary is sourced from the plan, not the chat");
+
+// Models mirror their prompt's punctuation: no em dash anywhere in what the model reads.
+const fullPlan = parsePlan(JSON.stringify({
+  decisions: [{ id: "D1", label: "Bayar", question: "Q", recommended: "Tunai", options: ["Tunai", "QRIS"], chosen: "Tunai" }],
+  terminology: { entities: ["Produk"], roles: ["Kasir"], glossary: [{ term: "Shift", meaning: "jam kerja" }] },
+}));
+for (const p of [
+  dp, plan, rev, dr,
+  ...PRD_SECTIONS.map((s) => buildSectionFromPlanPrompt(s, "Warung", fullPlan, "kasir")),
+  buildRefinePrompt(PRD_SECTIONS[4], "Warung", fullPlan, "x", "y"),
+]) {
+  assert.equal(p.includes("\u2014"), false, "prompt contains no em dash");
+}
+
 console.log("prompts.test OK");

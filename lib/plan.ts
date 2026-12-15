@@ -200,7 +200,7 @@ export function planText(plan: Plan): string {
     lines.push("", "Decisions:");
     for (const d of plan.decisions) {
       lines.push(
-        `- ${d.label} — chosen: ${d.chosen} (recommended: ${d.recommended}; options: ${d.options.join(", ")})`,
+        `- ${d.label}, chosen: ${d.chosen} (recommended: ${d.recommended}; options: ${d.options.join(", ")})`,
       );
     }
   }
@@ -212,7 +212,7 @@ export function planText(plan: Plan): string {
   if (entities.length || roles.length || glossary.length) {
     lines.push(
       "",
-      "Terminology (canonical names — reuse EXACTLY in every section, never a synonym):",
+      "Terminology (canonical names; reuse EXACTLY in every section, never a synonym):",
     );
     if (entities.length) lines.push(`- Entities: ${entities.join(", ")}`);
     if (roles.length) lines.push(`- Roles: ${roles.join(", ")}`);
