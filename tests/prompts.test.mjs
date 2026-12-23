@@ -124,4 +124,12 @@ for (const p of [
   assert.equal(p.includes("\u2014"), false, "prompt contains no em dash");
 }
 
+// Scope rules: the PRD is sized to the plan's scale (plan, section, refine, review).
+for (const p of [plan, sec, ref, rev]) {
+  assert.match(p, /Scope rules/, "prompt carries the scope rules");
+  assert.match(p, /personal:.*small team:|small team:/s, "scope rules name the scale tiers");
+  assert.match(p, /enterprise concerns/, "scope rules ban unrequested enterprise concerns");
+}
+assert.match(rev, /scope creep/, "review reports scope creep");
+
 console.log("prompts.test OK");

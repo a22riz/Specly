@@ -181,6 +181,21 @@ const CONSISTENCY_RULES = [
 ];
 
 /**
+ * Scope rules: size the PRD to the plan's scale so a two-person warung does not
+ * get an enterprise spec. Injected into the plan, section, refine, and review prompts.
+ */
+const SCOPE_RULES = [
+  `Scope rules (size the PRD to the plan's Scale; a requirement nobody needs costs the user build time and money):`,
+  `- Every requirement must trace to one of: the user's description, a chosen decision, a must-have feature the App Playbook lists for this category, or a Playbook industry concern that fits this Scale and the user's situation. Anything else is out.`,
+  `- Do not add enterprise concerns unless the user asked for them, or the Scale is business and the Playbook lists them for this category: encryption beyond what the platform provides by default, SSO, audit logs, data-retention policies, compliance programs, multi-tenant or multi-outlet support, horizontal scaling, uptime SLAs, disaster recovery.`,
+  `- personal: one person, one device. No login beyond the device lock unless asked, no roles, no sync server. At most 12 functional requirements and 5 non-functional requirements.`,
+  `- small team: a few named roles with a simple login, one site. At most 25 functional requirements and 8 non-functional requirements.`,
+  `- business: several roles, sites, or integrations. At most 40 functional requirements and 12 non-functional requirements.`,
+  `- These caps are ceilings, not targets. Merge overlapping items instead of listing variants, and leave a quality category out when it does not matter for this product.`,
+  `- If the Scale is empty or unclear, treat it as small team.`,
+];
+
+/**
  * Anti-slop rules for document content. Injected into the section, refine, and
  * review prompts. The readers are a coding agent and a busy owner, so every line
  * must carry a fact, a rule, or a decision.
@@ -299,6 +314,8 @@ export function buildSectionFromPlanPrompt(
     ``,
     ...WRITING_RULES,
     ``,
+    ...SCOPE_RULES,
+    ``,
     `App Playbook: defaults for common app categories:`,
     APP_PLAYBOOK,
     ``,
@@ -346,6 +363,8 @@ export function buildRefinePrompt(
     ...CONSISTENCY_RULES,
     ``,
     ...WRITING_RULES,
+    ``,
+    ...SCOPE_RULES,
     ``,
     `App Playbook: defaults for common app categories:`,
     APP_PLAYBOOK,
@@ -417,6 +436,8 @@ export function buildPlanPrompt(projectTitle: string, description: string): stri
     `4. Fix the CANONICAL TERMINOLOGY once, so every PRD section reuses the same names and never invents synonyms: the core entities (the main "things" the product manages), the user roles, and a short glossary of the domain terms that matter.`,
     `5. Write a one-line brief for EVERY section below, saying what that section should cover for THIS product.`,
     ``,
+    ...SCOPE_RULES,
+    ``,
     `App Playbook: recognize the category and inherit its defaults:`,
     APP_PLAYBOOK,
     ``,
@@ -449,6 +470,8 @@ export function buildPlanPrompt(projectTitle: string, description: string): stri
     `- "decisions": 3 to 6 items. Each "options" has 2 to 4 entries and MUST contain the "recommended" value.`,
     `- For each decision, if the conversation shows which option the user actually picked, set "chosen" to that value verbatim (even free text that is not in "options"); otherwise copy the "recommended" option's exact text into "chosen" (never the word "recommended").`,
     `- "assumptions": 3 to 6 items.`,
+    `- Pick "scale" from what the user said (how many people use it, how many sites), not from how ambitious the idea sounds. Outline briefs must follow the Scope rules for that scale: no Non-Goal may reappear as a brief, and no brief may introduce an enterprise concern the user did not ask for.`,
+    `- Plan text uses no em dashes.`,
     `- "terminology": define the canonical names ONCE. "entities" and "roles" are 2 to 8 short names each; "glossary" is 0 to 8 { term, meaning } entries. Every PRD section must reuse these names verbatim, so make them the names a user would actually say.`,
     `- "outline" MUST contain EXACTLY these ${PRD_SECTIONS.length} keys, no more and no fewer:`,
     ...PRD_SECTIONS.map((s) => `  - "${s.key}": ${s.enTitle}`),
@@ -481,7 +504,7 @@ export function buildReviewPrompt(
     ``,
     `Judge every section against this rubric, in order:`,
     `1. Faithful to the user: no claim, requirement, or entity that contradicts the plan's chosen decisions or the user's description.`,
-    `2. Not over-engineered: no invented scope, no feature the plan did not call for, no implementation detail (frameworks, APIs, code) in the content.`,
+    `2. Not over-engineered: no invented scope, no feature the plan did not call for, no implementation detail (frameworks, APIs, code) in the content, and no requirement that breaks the Scope rules below (an enterprise concern nobody asked for, or more items than the Scale allows). Report scope creep as "medium"; it is "high" when it would add a whole subsystem (a sync server, a permission system, an integration).`,
     `3. Best-practice structure: stories carry IDs, acceptance scenarios name the story they verify, FRs trace to a story, and every section is complete (no bare headings, no TODOs).`,
     `4. Specific and testable: no vague requirement (an untestable adjective, "should", "etc.", "handle gracefully"), no invented number without an [ASSUMPTION] tag, no filler sentence, no content restated across sections. Judge this against the Writing rules below; a vague requirement is a "medium" finding.`,
     `5. Cheap: one call, one report. Do not pad it.`,
@@ -489,6 +512,8 @@ export function buildReviewPrompt(
     ...CONSISTENCY_RULES,
     ``,
     ...WRITING_RULES,
+    ``,
+    ...SCOPE_RULES,
     ``,
     `App Playbook: the defaults this category should inherit:`,
     APP_PLAYBOOK,

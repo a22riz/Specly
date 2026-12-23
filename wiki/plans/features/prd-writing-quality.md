@@ -1,6 +1,6 @@
 # PRD writing quality (anti-slop prompts)
 
-Status: done, awaiting owner review · Opened: 2026-12-15 · Scope: `lib/prompts.ts`, `lib/plan.ts`
+Status: unit 1 shipped (d6bf861); unit 2 done, awaiting commit · Opened: 2026-12-15 · Scope: `lib/prompts.ts`, `lib/plan.ts`
 (`planText` wording only), `tests/prompts.test.mjs`.
 
 ## Intent
@@ -53,4 +53,23 @@ model. No real generation run without the owner's go-ahead (it spends their API 
 - `npx tsc --noEmit`, `npx eslint lib/prompts.ts lib/plan.ts tests/prompts.test.mjs`, `npm test`.
 - `tests/prompts.test.mjs` asserts the writing rules reach the section, refine, and review prompts,
   and that no prompt contains an em dash.
-- Pending: one real generation on a sample idea to compare before/after output (needs owner's OK).
+- Sample run done 2026-12-15 (Kasir Warung Kopi): 40% fewer words, 0 em dashes, 0 decorative bold.
+
+## Unit 2: scope sized to the plan's scale (owner follow-up, 2026-12-23)
+
+The unit 1 sample run (Kasir Warung Kopi, 2 cashiers, one outlet) still produced 26 NFRs including
+encryption at rest and 12-month retention. The cause was upstream: nothing tied the number or kind of
+requirements to the plan's `scale`.
+
+- New `SCOPE_RULES` block in the plan, section, refine, and review prompts: every requirement traces to
+  the description, a chosen decision, a Playbook must-have, or a Playbook industry concern that fits the
+  scale; enterprise concerns (extra encryption, SSO, audit logs, retention policies, multi-tenant,
+  scaling, SLAs, DR) only when asked or when the scale is business; ceilings per scale (personal 12 FR /
+  5 NFR, small team 25 / 8, business 40 / 12); unclear scale counts as small team.
+- Plan prompt: pick `scale` from what the user said, not how ambitious the idea sounds; outline briefs
+  obey the scope rules; no em dashes in plan text.
+- Review: scope creep is a finding ("medium", "high" when it adds a whole subsystem).
+
+Verification: tsc, eslint, `npm test` 15/15; new assertions in `tests/prompts.test.mjs`. Sample run
+(plan + Goals, FR, NFR, Constraints, same idea): scale "small team", 24 FRs, 8 NFRs (was 26), no
+encryption-at-rest or long retention, no em dashes.

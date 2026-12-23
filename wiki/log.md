@@ -59,3 +59,8 @@ refactors. If this file becomes hard to scan, summarize older entries into `log-
 - Decision: a number the user did not give is allowed only as a tagged `[ASSUMPTION: ...]`.
 - User Stories no longer carry Gherkin (Acceptance Scenarios own it) and get P1/P2/P3 priority;
   FRs no longer carry data notes (Key Entities owns them).
+
+## 2026-12-23: PRD scope follows the plan's scale
+
+- `SCOPE_RULES` added to plan, section, refine, and review prompts: requirement ceilings per scale and
+  no unrequested enterprise concerns. See [plans/features/prd-writing-quality.md](plans/features/prd-writing-quality.md) unit 2.
