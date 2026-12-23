@@ -2,15 +2,15 @@
 
 <h1 align="center">Specly</h1>
 
-<p align="center"><b>Ceritakan idemu. Dapatkan PRD yang siap diberikan ke AI coding agent.</b></p>
-
-<p align="center">Open source, berjalan di komputermu, pakai API key AI milikmu sendiri.</p>
+<p align="center">Ubah ide aplikasimu jadi PRD lewat tanya jawab dengan AI.</p>
 
 <p align="center"><a href="#coba-sekarang">Coba sekarang</a> · <a href="docs/panduan-npx.md">Panduan pemula</a> · <a href="#isi-prd-12-bagian">Isi PRD</a> · <a href="#kontribusi">Kontribusi</a></p>
 
 ![Specly mengajukan satu pertanyaan dengan beberapa pilihan jawaban, salah satunya ditandai Rekomendasi](docs/images/tanya.png)
 
-AI coding agent seperti Claude Code, Cursor, dan Copilot menebak hal yang tidak kamu jelaskan. Specly menanyakannya lebih dulu dalam bahasa Indonesia, lalu menyusun jawabanmu menjadi PRD (Product Requirements Document) 12 bagian. Kamu tidak perlu latar belakang IT.
+Kalau kamu minta Claude Code, Cursor, atau Copilot membuat aplikasi dari satu kalimat, banyak hal yang akhirnya mereka tebak sendiri, misalnya siapa yang boleh membatalkan pesanan atau laporan apa yang kamu butuhkan. Specly menanyakan hal-hal seperti itu dulu, dalam bahasa Indonesia. Dari jawabanmu, Specly menulis PRD (Product Requirements Document), yaitu dokumen kebutuhan aplikasi yang nanti kamu berikan ke AI tersebut.
+
+Specly dibuat untuk orang yang tidak berlatar belakang IT. Aplikasinya open source, berjalan di komputermu, dan memakai API key AI milikmu sendiri.
 
 ## Coba sekarang
 
@@ -31,23 +31,22 @@ Biarkan terminal tetap terbuka selama memakai Specly. Untuk berhenti, tekan `Ctr
 
 ## Cara kerjanya
 
-1. **Ceritakan idemu.** Satu kalimat sudah cukup untuk mulai.
-2. **Jawab beberapa pertanyaan.** Paling banyak 8, masing-masing dengan jawaban yang disarankan.
-3. **Cek keputusannya.** Panel *Keputusan yang dipakai* menampilkan pilihan yang membentuk produkmu. Ubah yang tidak cocok, lalu buat ulang PRD-nya.
-4. **Rapikan isinya.** Edit bagian mana pun, atau minta AI mengubahnya. **AI Review** memeriksa seluruh PRD, merapikan yang perlu, dan mengusulkan keputusan yang masih harus kamu konfirmasi. Setiap perbaikannya bisa dibatalkan.
-5. **Download dan serahkan ke agent.** ZIP berisi `PRD.md` (dokumennya), `AGENTS.md` (aturan kerja untuk agent), dan `CARA_PAKAI.md` (panduan bahasa Indonesia untukmu).
+1. Tulis idemu. Satu kalimat sudah cukup untuk mulai.
+2. Specly mengajukan beberapa pertanyaan, paling banyak 8. Setiap pertanyaan punya jawaban yang disarankan, jadi kalau bingung, pilih saja itu.
+3. Setelah PRD jadi, lihat panel *Keputusan yang dipakai*. Kalau ada yang tidak cocok, ubah di sana lalu klik *Buat ulang*.
+4. Isi tiap bagian bisa kamu edit sendiri atau kamu minta AI yang mengubah. Ada juga tombol **AI Review** untuk memeriksa seluruh PRD. Hasil perbaikannya bisa dibatalkan, dan usulan keputusan baru tetap menunggu persetujuanmu.
+5. Download ZIP-nya, lalu taruh isinya di folder proyek yang akan dikerjakan AI. Isinya `PRD.md`, `AGENTS.md` (aturan kerja untuk AI), dan `CARA_PAKAI.md` (panduan untukmu).
 
 ![Bagian Kebutuhan Fungsional sedang diedit, dengan kolom untuk meminta perubahan lewat AI](docs/images/edit.png)
 
-<sub>Tangkapan layar memakai proyek dan isi contoh.</sub>
+<sub>Proyek di gambar ini hanya contoh.</sub>
 
-## Kenapa Specly
+## Yang perlu kamu tahu
 
-- **Asumsinya terlihat.** Hal yang belum kamu tentukan ditandai `[ASSUMPTION: …]`, jadi bisa kamu cek sebelum agent mulai bekerja.
-- **Istilahnya ditetapkan sekali.** Nama data dan peran diputuskan di rencana, lalu semua bagian diminta memakai nama yang sama.
-- **Diskusinya bahasa Indonesia, dokumennya bahasa Inggris.** Kamu berpikir dalam bahasamu, dan agent menerima PRD dalam bahasa Inggris.
-- **Datanya di komputermu.** Tanpa akun. Isi proyek hanya dikirim ke penyedia AI yang kamu pilih, saat kamu memakai fitur AI. API key disimpan terenkripsi.
-- **AI-nya bebas dipilih.** OpenAI, OpenRouter, Groq, Ollama, vLLM, atau endpoint lain yang kompatibel dengan API OpenAI.
+- Kalau ada hal yang belum kamu tentukan, Specly memakai asumsi dan menandainya dengan `[ASSUMPTION: …]`. Cek bagian ini sebelum PRD-nya dipakai.
+- Tanya jawabnya dalam bahasa Indonesia, tetapi PRD-nya ditulis dalam bahasa Inggris karena lebih mudah dipahami AI coding agent.
+- Tidak perlu membuat akun. Proyekmu disimpan di komputermu, dan API key disimpan terenkripsi. Saat kamu memakai fitur AI, isi proyek dikirim ke penyedia AI yang kamu pilih.
+- Kamu bisa memakai OpenAI, OpenRouter, Groq, Ollama, vLLM, atau layanan lain yang kompatibel dengan API OpenAI. Biayanya mengikuti penyedia yang kamu pakai.
 
 ## Isi PRD (12 bagian)
 
@@ -63,10 +62,10 @@ Biarkan terminal tetap terbuka selama memakai Specly. Untuk berhenti, tekan `Ctr
 | Kebutuhan Non-Fungsional | Performa, keamanan, aksesibilitas, platform |
 | Batasan & Asumsi | Batas keras (stack, deploy, perangkat) dan asumsi |
 | Glosarium | Istilah khusus yang dipakai di dokumen ini beserta artinya |
-| Kriteria Keberhasilan | Ukuran keberhasilan yang terukur |
-| Definisi Selesai & Urutan Build | Checklist verifiable + urutan pengerjaan yang disarankan |
+| Kriteria Keberhasilan | Cara mengukur apakah aplikasinya berhasil |
+| Definisi Selesai & Urutan Build | Checklist yang bisa dicek, dan urutan pengerjaan yang disarankan |
 
-Semua bagian tersusun otomatis dari deskripsimu; hal yang belum pasti diisi default kategori atau ditandai `[ASSUMPTION: …]` untuk kamu cek.
+Semua bagian ini ditulis dari ide dan jawabanmu.
 
 ## Cara menjalankan lainnya
 
@@ -94,7 +93,7 @@ Semua opsional. Lihat [.env.example](.env.example).
 
 | Variabel | Fungsi |
 |---|---|
-| `SPECLY_PASSWORD` | Password untuk membuka Specly. Kosongkan untuk pemakaian pribadi; isi kalau di-hosting. |
+| `SPECLY_PASSWORD` | Password untuk membuka Specly. Isi kalau di-hosting. Untuk pemakaian pribadi, kosongkan saja. |
 | `SPECLY_SECRET` | Kunci enkripsi. Kalau kosong, `secret.key` dibuat otomatis di sebelah database. |
 | `PRD_DB_PATH` | Lokasi database. Default: [folder data](docs/panduan-npx.md#data-kamu) untuk npx, `data/prd.sqlite` dari source code. |
 | `PORT` | Port server dari source code (default `3000`). Untuk npx, pakai `--port`. |
@@ -105,14 +104,14 @@ Semua opsional. Lihat [.env.example](.env.example).
 |---|---|
 | "AI belum diatur" | Isi Base URL, API key, dan model di *AI Settings* |
 | Lupa `SPECLY_PASSWORD` | Lihat atau ganti nilainya di `.env` server, lalu restart |
-| API key tiba-tiba kosong | `SPECLY_SECRET` atau file `secret.key` berubah; isi ulang API key |
+| API key tiba-tiba kosong | `SPECLY_SECRET` atau file `secret.key` berubah. Isi ulang API key |
 | Port terpakai | npx: tambahkan `--port 4000` di belakang perintahnya. Source code: `PORT=3001 npm run dev` |
 | Isi PRD meleset atau kurang | Edit langsung bagiannya, atau pakai kolom perbaikan untuk minta AI menulis ulang satu bagian. Untuk menulis ulang semuanya, klik *Buat ulang* |
 | Backup atau pindah komputer | Copy seluruh [folder data](docs/panduan-npx.md#data-kamu) |
 
 ## Kontribusi
 
-Issue dan pull request diterima. Sebelum mengirim perubahan, jalankan:
+Silakan buka issue atau kirim pull request. Sebelum mengirim perubahan kode, jalankan:
 
 ```sh
 npx tsc --noEmit

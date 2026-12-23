@@ -1,6 +1,6 @@
 # Panduan menjalankan Specly
 
-Panduan ini untuk kamu yang belum pernah memakai terminal. Ikuti dari atas ke bawah. Persiapan (langkah 1 sampai 3) cukup sekali. Setelah itu, membuka Specly hanya butuh satu perintah yang tinggal disalin.
+Panduan ini untuk kamu yang belum pernah memakai terminal. Ikuti saja urutannya dari atas. Node.js dan AI cukup disiapkan sekali. Lain kali, kamu tinggal menjalankan perintah di langkah 3.
 
 Yang kamu butuhkan:
 
@@ -12,7 +12,7 @@ Yang kamu butuhkan:
 
 1. Buka [nodejs.org/en/download](https://nodejs.org/en/download).
 2. Download installer versi **LTS** untuk komputermu (`.msi` untuk Windows, `.pkg` untuk macOS).
-3. Buka file yang terdownload, lalu klik **Next** atau **Continue** sampai selesai. Semua pilihan bawaannya sudah cocok.
+3. Buka file yang terdownload, lalu klik **Next** atau **Continue** sampai selesai. Tidak ada pilihan yang perlu diubah.
 
 Sudah punya Node.js? Specly butuh versi 22 atau lebih baru. Cara mengeceknya ada di langkah 2.
 
@@ -62,7 +62,7 @@ Kalau browser tidak terbuka, salin alamat `http://127.0.0.1:3737` ke browser. Al
 
 ## 4. Hubungkan AI
 
-Specly memakai akun AI milikmu sendiri. Penyedia AI biasanya menagih sesuai pemakaian, dan tagihannya langsung ke akunmu di sana.
+Specly memakai akun AI milikmu sendiri. Biayanya biasanya dihitung sesuai pemakaian dan ditagih langsung oleh penyedia AI-nya.
 
 1. Buat API key di salah satu penyedia, lalu salin. API key itu seperti password, jadi jangan dibagikan.
 2. Di Specly, klik **AI Settings**.
@@ -116,7 +116,7 @@ Masih bermasalah? Buat laporan di [GitHub Issues](https://github.com/a22riz/Spec
 
 ## Pilihan tambahan
 
-Tidak wajib. Tambahkan di belakang perintah pada langkah 3, dipisahkan spasi.
+Pilihan ini tidak wajib. Kalau perlu, tambahkan di belakang perintah pada langkah 3, dipisahkan spasi.
 
 | Pilihan | Fungsi |
 |---|---|
