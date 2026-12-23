@@ -10,7 +10,8 @@ export async function GET() {
   try {
     await connection();
     getDb().prepare("SELECT 1").get();
-    return Response.json({ ok: true });
+    // `app` lets the npx launcher recognise a Specly that is already running.
+    return Response.json({ ok: true, app: "specly" });
   } catch {
     return Response.json({ ok: false }, { status: 503 });
   }

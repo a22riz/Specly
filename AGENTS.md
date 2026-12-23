@@ -4,7 +4,7 @@ Specly: Next.js web app (App Router) for non-IT users to turn a one-line idea in
 then export Markdown for coding agents. PRD-only and chat-first: a short **guided discovery** asks a
 few questions (each with a recommended option), then a one-shot **plan** call, then the 12 PRD
 sections draft in parallel, then the user reviews and edits the **decisions** and refines individual
-sections. Local-only tool; data in SQLite; BYOK. Open source (MIT), single-user, shipped as a desktop app.
+sections. Local-only tool; data in SQLite; BYOK. Open source (MIT), single-user, run with `npx` from a GitHub release.
 
 ## Documentation map
 
@@ -14,6 +14,7 @@ re-deriving it from the code:
 - `docs/architecture.md` — stack, request flow, **complete module map**, data model, conventions.
 - `docs/development.md` — setup, scripts, env, tests, migrations, recipes (add PRD section / prompt / route).
 - `docs/deployment.md` — Docker + Cloudflare Tunnel, env, backup, updates.
+- `docs/panduan-npx.md` — end-user guide for running with npx (Indonesian).
 - `docs/index.md` — table of contents.
 - `docs/superpowers/README.md` — design specs and implementation plans, one pair per feature.
 - `design-system/specly/MASTER.md` — UI tokens and direction.
@@ -38,6 +39,8 @@ re-deriving it from the code:
   `SPECLY_PASSWORD` optionally gates hosted installs (`/masuk`). Queries still scope by `user_id` —
   never fetch by id alone. Pages guard with `requireUser()`; API routes return 401 via
   `getSessionUser()`. API keys are encrypted at rest and never sent to the browser.
+- **npx:** `cli/` is the npx package, released on GitHub (see `docs/deployment.md`). `docs/panduan-npx.md` is its
+  Indonesian guide for non-technical users; keep it in sync with `cli/specly.cjs`.
 - **Desktop:** `desktop/` is an Electron shell that runs the standalone build (see `docs/deployment.md`).
 - **Persistence:** one conversation per project (`messages` table, discovery turns included); the only
   other stored content is the final section rows and the per-project `discovery_done` flag.
@@ -50,7 +53,7 @@ re-deriving it from the code:
 ```sh
 npx tsc --noEmit
 npx eslint <changed files>
-npm test   # all 15 suites in tests/; one suite: node --experimental-strip-types tests/<name>.test.mjs
+npm test   # all 17 suites in tests/; one suite: node --experimental-strip-types tests/<name>.test.mjs
 ```
 
 ## Code graph (graphify)

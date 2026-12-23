@@ -64,3 +64,12 @@ refactors. If this file becomes hard to scan, summarize older entries into `log-
 
 - `SCOPE_RULES` added to plan, section, refine, and review prompts: requirement ceilings per scale and
   no unrequested enterprise concerns. See [plans/features/prd-writing-quality.md](plans/features/prd-writing-quality.md) unit 2.
+
+## 2026-12-23: npx is the way users run Specly
+
+- Direction change (user decision): `npx` instead of desktop installers. Plan:
+  [plans/features/npx-distribution.md](plans/features/npx-distribution.md). 
+- The user could not sign up on npmjs and approved GitHub Releases instead (2026-12-23). The command names
+  the version, because npx caches by address.
+- Fixed: a build without an existing database could fail, because parallel build workers ran the same
+  migration. `lib/db.ts` now uses an in-memory database during `next build`.

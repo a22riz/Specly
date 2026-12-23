@@ -36,7 +36,7 @@ Scripts (`package.json`):
 
 ## Tests
 
-Fifteen suite files under `tests/`, each a plain Node script with `node:assert` (no framework).
+Seventeen suite files under `tests/`, each a plain Node script with `node:assert` (no framework).
 Run all of them with `npm test` (Node's `--test` runner executes each file), or one directly:
 
 ```sh
@@ -61,6 +61,8 @@ node --experimental-strip-types tests/<name>.test.mjs
 | `concurrency` | `mapLimit` |
 | `estimate` | `estimateRemainingMs` |
 | `review` | review pass parse + verifier + routing |
+| `npx-docs` | the version in the documented npx command matches `cli/package.json` |
+| `request-guard` | cross-site and foreign-host request blocking |
 
 Before finishing any change, run typecheck, lint the changed files, and the suites:
 

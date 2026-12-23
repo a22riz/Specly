@@ -16,8 +16,10 @@ const eslintConfig = defineConfig([
     "desktop/node_modules/**",
     "desktop/server/**",
     "desktop/dist/**",
+    // npx package: the copied Next.js server.
+    "cli/server/**",
   ]),
-  // The Electron main process is plain CommonJS.
+  // The Electron main process and the npx launcher are plain CommonJS.
   { files: ["**/*.cjs"], rules: { "@typescript-eslint/no-require-imports": "off" } },
 ]);
 

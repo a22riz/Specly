@@ -7,13 +7,13 @@ This is the maintained project knowledge layer for Specly.
 Specly is a Next.js 16 web app that helps non-IT users turn a one-line idea into a complete 12-section
 PRD, then export Markdown (`PRD.md`, `AGENTS.md`, `CARA_PAKAI.md`) for an AI coding agent. Flow:
 discovery gate → one-shot plan → parallel draft → decisions review → refine → review pass → export.
-Local SQLite, BYOK (any OpenAI-compatible endpoint), single-user and open source (MIT), shipped as an Electron
-desktop app, with Docker Compose or single-replica Kubernetes for self-hosting. UI and chat are Indonesian; document content is English.
+Local SQLite, BYOK (any OpenAI-compatible endpoint), single-user and open source (MIT), run with
+`npx` from GitHub Releases (the Electron app in `desktop/` remains), with Docker Compose or single-replica Kubernetes for self-hosting. UI and chat are Indonesian; document content is English.
 
 ## Current Focus
 
 Post-MVP and in active use. The last shipped tracks were the PRD review pass, Elephant/Goldfish UI
-naming, and loading animations for every AI wait (2026-11-13). No feature plan is active; the next
+naming, and loading animations for every AI wait (2026-11-13). Active plan: [npx distribution](plans/features/npx-distribution.md). The next
 feature is undecided — see [roadmap.md](roadmap.md).
 
 ## Core Pages

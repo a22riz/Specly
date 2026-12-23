@@ -1,7 +1,7 @@
 # Plans
 
-Status: active · Plan: [features/open-source-desktop.md](features/open-source-desktop.md) · Current unit: verification ·
-Blockers: none · Next action: user review, then commit and a first tagged release.
+Status: active · Plan: [features/npx-distribution.md](features/npx-distribution.md) · Current unit: first release ·
+Blockers: none · Next action: try it on Windows and Linux; decide the future of `desktop/`.
 
 This directory holds durable implementation plans for Specly.
 
@@ -30,7 +30,7 @@ unless the fix reveals durable project knowledge.
 
 ## Current Planning State
 
-Active: [Open source, single-user, desktop app](features/open-source-desktop.md) (2026-12-14); [PRD writing quality](features/prd-writing-quality.md) (2026-12-15).
+Active: [npx distribution](features/npx-distribution.md) (2026-12-23); [Open source, single-user, desktop app](features/open-source-desktop.md) (2026-12-14); [PRD writing quality](features/prd-writing-quality.md) (2026-12-15).
 
 ## Completed Plans
 

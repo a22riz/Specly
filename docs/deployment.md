@@ -19,7 +19,37 @@ docker push ghcr.io/<owner>/specly:latest
 - Runs as non-root **uid/gid 10001** (fixed, so Kubernetes `securityContext`/`fsGroup` can match it).
 - Starts from the Next.js standalone output: `node server.js`.
 
-## Desktop app (recommended for personal use)
+## npx package (recommended for personal use)
+
+`cli/` is an npm package served from GitHub Releases, not from the npm registry. Users run
+`npx https://github.com/a22riz/Specly/releases/download/0.1.0/specly-app.tgz`
+([user guide](panduan-npx.md)). `cli/specly.cjs` starts the bundled standalone server on
+`127.0.0.1:3737` (next free port if busy) and opens the browser. Data lives in the OS app-data folder,
+shared with the desktop app.
+
+To release version `X.Y.Z`:
+
+1. Set it in `cli/package.json` and in the command in `README.md`, `docs/panduan-npx.md`,
+   `cli/README.md`, and above (`npm test` checks the first three).
+2. Commit and push, then build and publish:
+
+```sh
+cd cli
+npm pack && mv specly-app-X.Y.Z.tgz specly-app.tgz
+gh release create X.Y.Z specly-app.tgz --target main --latest --title "Specly X.Y.Z"
+```
+
+- Tags have **no `v` prefix**: `v*` tags start the desktop installer workflow.
+- The address names the version because npx caches by address: a fixed "latest" address would keep
+  running the first version it downloaded. The launcher asks the GitHub API for the latest release and
+  prints the new command.
+- npm 12 and newer refuse packages from a URL unless `--allow-remote=all` is given.
+
+`cli/build.mjs` (run by `prepack`) builds Next.js, copies the standalone output into `cli/server`, adds
+every better-sqlite3 prebuilt binary, replaces symlinks (npm drops them), strips local paths, and fails
+if a database, `secret.key`, or `.env` file is present.
+
+## Desktop app
 
 `desktop/` is an Electron shell around the same standalone build. On launch it starts `server.js`
 in an Electron `utilityProcess` (Electron's own Node, no extra Dock icon) on a free `127.0.0.1` port, waits for

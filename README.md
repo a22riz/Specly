@@ -8,25 +8,21 @@ Aplikasi untuk menyusun **PRD (Product Requirements Document)** dengan bantuan A
 
 ## Install
 
-### Aplikasi desktop (paling mudah)
+### Dengan npx (paling mudah)
 
-Download installer untuk komputermu dari halaman **Releases** di GitHub:
+1. Pasang [Node.js](https://nodejs.org/en/download) versi LTS (22 atau lebih baru).
+2. Buka terminal. Di Windows, pakai **Command Prompt**.
+3. Salin perintah ini, tempel di terminal, lalu tekan Enter:
 
-| Sistem | File |
-|---|---|
-| macOS | `Specly-<versi>.dmg` |
-| Windows | `Specly Setup <versi>.exe` |
-| Linux | `Specly-<versi>.AppImage` |
+   ```sh
+   npx https://github.com/a22riz/Specly/releases/download/0.1.0/specly-app.tgz
+   ```
 
-Buka installernya, lalu jalankan Specly seperti aplikasi biasa. Tidak perlu Node.js, Docker, atau terminal.
+4. Kalau muncul `Ok to proceed? (y)`, ketik `y` lalu Enter. Browser terbuka otomatis.
 
-Installer belum ditandatangani (code signing), jadi saat pertama dibuka:
+Biarkan terminal tetap terbuka selama memakai Specly. Untuk berhenti, tekan `Ctrl` + `C`. Untuk membukanya lagi, jalankan perintah yang sama. Proyekmu tetap tersimpan.
 
-- **macOS:** klik kanan aplikasi Specly, pilih **Open**, lalu **Open** lagi.
-- **Windows:** di layar SmartScreen klik **More info**, lalu **Run anyway**.
-- **Linux:** beri izin eksekusi dulu: `chmod +x Specly-*.AppImage`.
-
-Data tersimpan di folder data aplikasi: `~/Library/Application Support/Specly` (macOS), `%APPDATA%\Specly` (Windows), atau `~/.config/Specly` (Linux). Untuk backup atau pindah komputer, copy seluruh folder itu.
+**Belum pernah memakai terminal?** Ikuti [panduan langkah demi langkah](docs/panduan-npx.md), dari memasang Node.js sampai menghubungkan AI, backup, dan mengatasi masalah.
 
 ### Dari source code
 
@@ -91,8 +87,8 @@ Semua opsional. Lihat [.env.example](.env.example).
 |---|---|
 | `SPECLY_PASSWORD` | Password untuk membuka Specly. Kosongkan untuk pemakaian pribadi; isi kalau di-hosting. |
 | `SPECLY_SECRET` | Kunci enkripsi. Kalau kosong, `secret.key` dibuat otomatis di sebelah database. |
-| `PRD_DB_PATH` | Lokasi database (default `data/prd.sqlite`). |
-| `PORT` | Port server (default `3000`). |
+| `PRD_DB_PATH` | Lokasi database. Default: [folder data](docs/panduan-npx.md#data-kamu) untuk npx, `data/prd.sqlite` dari source code. |
+| `PORT` | Port server dari source code (default `3000`). Untuk npx, pakai `--port`. |
 
 ## Troubleshooting
 
@@ -101,9 +97,9 @@ Semua opsional. Lihat [.env.example](.env.example).
 | "AI belum diatur" | Isi Base URL, API key, dan model di *AI Settings* |
 | Lupa `SPECLY_PASSWORD` | Lihat atau ganti nilainya di `.env` server, lalu restart |
 | API key tiba-tiba kosong | `SPECLY_SECRET` atau file `secret.key` berubah; isi ulang API key |
-| Port 3000 terpakai | `PORT=3001 npm run dev` |
+| Port terpakai | npx: tambahkan `--port 4000` di belakang perintahnya. Source code: `PORT=3001 npm run dev` |
 | Isi PRD meleset atau kurang | Edit langsung bagiannya, atau pakai kolom perbaikan untuk minta AI menulis ulang satu bagian. Untuk menulis ulang semuanya, klik *Buat ulang* |
-| Backup atau pindah komputer | Copy seluruh folder data (lihat bagian Install) |
+| Backup atau pindah komputer | Copy seluruh [folder data](docs/panduan-npx.md#data-kamu) |
 
 ## Kontribusi
 
@@ -121,6 +117,7 @@ Panduan teknis ada di [docs/development.md](docs/development.md), dan aturan unt
 
 | Dokumen | Isi |
 |---|---|
+| [docs/panduan-npx.md](docs/panduan-npx.md) | Panduan pemakaian untuk pemula: pasang, jalankan, backup, atasi masalah |
 | [docs/index.md](docs/index.md) | Daftar isi dokumentasi |
 | [docs/architecture.md](docs/architecture.md) | Cara kerja: stack, alur, peta modul, model data, konvensi |
 | [docs/development.md](docs/development.md) | Setup, skrip, test, dan cara mengembangkan |

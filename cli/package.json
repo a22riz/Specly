@@ -1,0 +1,26 @@
+{
+  "name": "specly-app",
+  "version": "0.1.0",
+  "description": "Susun PRD dari ide satu kalimat dengan bantuan AI, siap untuk AI coding agent.",
+  "license": "MIT",
+  "author": "Ahmad Rizki",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/a22riz/Specly.git",
+    "directory": "cli"
+  },
+  "homepage": "https://github.com/a22riz/Specly#readme",
+  "bin": {
+    "specly-app": "specly.cjs"
+  },
+  "files": [
+    "specly.cjs",
+    "server"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepack": "node build.mjs"
+  }
+}

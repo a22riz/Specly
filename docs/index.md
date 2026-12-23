@@ -5,12 +5,13 @@ users, then exports Markdown for a coding agent. Next.js 16 (App Router), local 
 (bring your own OpenAI-compatible key). PRD-only and chat-first.
 
 This folder is the documentation for the **project and codebase**. The end-user walkthrough lives
-in the app itself and in `README.md`.
+in the app itself, in `README.md`, and in `panduan-npx.md`.
 
 ## Contents
 
 | Doc | What it covers |
 |---|---|
+| [Panduan npx](panduan-npx.md) | End-user guide (Indonesian): install Node.js, run, connect AI, back up, troubleshoot. |
 | [Architecture](architecture.md) | How it works: stack, request flows, module map, data model, conventions. |
 | [Development](development.md) | Run it locally, scripts, tests, and how to extend it (add a section, a prompt, an endpoint). |
 | [Deployment](deployment.md) | Docker Compose and Kubernetes, environment, backup, updates. |

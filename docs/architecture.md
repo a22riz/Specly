@@ -82,6 +82,9 @@ Discovery gate → one-shot plan → 12 sections drafted in parallel → decisio
 - **`lib/auth.ts`** — session cookie `specly_session` (httpOnly, sameSite lax, secure in prod) +
   `startSession` / `endSession` / `getSessionUser` / `requireUser` / `passwordRequired`. Without
   `SPECLY_PASSWORD` every request is the local user (`getLocalUser()`); with it, a valid cookie is required.
+- **`lib/request-guard.ts`** — `isAllowedRequest`, called by `proxy.ts` on every request: refuses requests
+  caused by another site (Sec-Fetch-Site, else Origin), and foreign host names when Specly is bound to
+  loopback without a password (DNS rebinding). Answers 403.
 - **`lib/render.ts`** — builds Markdown from section rows in `PACKS` order (empty → `_Belum diisi._`).
   `renderBundle` → the single `PRD.md`; `renderAgentOnboarding` → `AGENTS.md` for the target agent;
   `CARA_PAKAI_MD` → the static Indonesian guide for the product owner.
@@ -100,7 +103,7 @@ All routes return 401 via `getSessionUser()` and scope every query to the signed
   plan as decisions, notes returned only. 409 when no section has content.
 - `export` — download. `?file=prd` → `PRD.md`, `?file=onboarding` → `AGENTS.md`, otherwise a ZIP with
   `PRD.md` + `AGENTS.md` + `CARA_PAKAI.md`.
-- `health` — liveness/readiness: pings SQLite, returns `{ ok: true }` (503 on failure). Unauthenticated;
+- `health` — liveness/readiness: pings SQLite, returns `{ ok: true, app: "specly" }` (503 on failure). Unauthenticated;
   used by the compose healthcheck.
 
 ### `app/` — pages and actions

@@ -5,9 +5,15 @@ import { decryptSecret, encryptSecret } from "./auth-crypto.ts";
 import type { Plan } from "./plan.ts";
 import { parsePlan } from "./plan.ts";
 
-const DB_PATH = process.env.PRD_DB_PATH ?? path.join(process.cwd(), "data", "prd.sqlite");
+// `next build` loads this module in several workers at once. Give each its own
+// in-memory database: on a shared file they race to create the schema, and a
+// build has no business opening the user's data.
+const DB_PATH =
+  process.env.NEXT_PHASE === "phase-production-build"
+    ? ":memory:"
+    : (process.env.PRD_DB_PATH ?? path.join(process.cwd(), "data", "prd.sqlite"));
 
-fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+if (DB_PATH !== ":memory:") fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
 const db = new Database(DB_PATH);
 db.pragma("journal_mode = WAL");
