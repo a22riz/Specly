@@ -49,6 +49,9 @@ export function ReviewPanel({
   onClose,
   onJumpToSection,
   onJumpToDecisions,
+  pendingCount,
+  rebuilding,
+  onRebuild,
 }: {
   reviewing: boolean;
   review: ReviewSummary | null;
@@ -58,6 +61,10 @@ export function ReviewPanel({
   onClose: () => void;
   onJumpToSection: (key: string) => void;
   onJumpToDecisions: () => void;
+  /** Decisions the PRD does not reflect yet (see pendingDecisions). */
+  pendingCount: number;
+  rebuilding: boolean;
+  onRebuild: () => void;
 }) {
   const removed = review?.applied.filter((f) => f.removed).length ?? 0;
 
@@ -222,14 +229,27 @@ export function ReviewPanel({
 
       {!reviewing && (
         <div className={review ? "space-y-2 border-t border-border pt-4" : "space-y-2"}>
+          {pendingCount > 0 && (
+            <div className="space-y-2 rounded-lg border border-cta/40 bg-cta/5 p-3" role="note">
+              <p className="font-medium">Buat ulang PRD dulu sebelum review</p>
+              <p className="text-xs text-muted-foreground">
+                {pendingCount} keputusan belum masuk ke isi PRD. Kalau review sekarang, AI akan
+                melaporkan masalah yang sama lagi sebagai usulan baru. Buat ulang menyusun ulang
+                ke-12 bagian dan menimpa edit manualmu.
+              </p>
+              <Button size="sm" onClick={onRebuild} disabled={rebuilding}>
+                {rebuilding ? "Membuat ulang PRD…" : "Buat ulang sekarang"}
+              </Button>
+            </div>
+          )}
           <Button
-            variant={review ? "outline" : "default"}
+            variant={review || pendingCount > 0 ? "outline" : "default"}
             onClick={onStart}
             disabled={dirtyCount > 0}
             className="w-full"
           >
             <Search data-icon="inline-start" />
-            {review ? "Review lagi" : "Mulai review"}
+            {pendingCount > 0 ? "Tetap review" : review ? "Review lagi" : "Mulai review"}
           </Button>
           <p className="text-xs text-muted-foreground">
             {dirtyCount > 0

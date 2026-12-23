@@ -55,3 +55,19 @@ No change to `/api/prd/review` or the data model.
 - The export guide now points at "Acceptance Scenarios" (the English heading in PRD.md).
 - Kept Indonesian: Simpan, Batal, Hapus, Tutup, Kirim, Buat PRD, Buat ulang, Proyek, and the 12
   section titles.
+
+## Unit 4: warn before reviewing a stale PRD (owner follow-up, 2026-12-23)
+
+- Problem seen in a real run: a review raised again the three R decisions the owner had already
+  accepted, because the PRD was never rebuilt with them, and duplicated one of them.
+- `Plan.draftedWith` (optional, id → chosen) records the decisions a full draft used; the draft
+  route saves it when every section was written. No DB migration: it lives in `plan_json`.
+- `pendingDecisions(plan)` lists decisions whose current choice the PRD does not reflect yet. Plans
+  saved before this field existed count only the review's `R<n>` decisions as pending.
+- The AI Review panel shows a warning with a "Buat ulang dulu" button while any decision is pending;
+  reviewing anyway stays possible. The decision panel marks pending decisions "Belum diterapkan".
+
+### Verification
+
+- `tests/plan.test.mjs` (or the existing plan suite) covers `pendingDecisions` and that
+  `parsePlan` keeps `draftedWith`; tsc, eslint, `npm test`; browser check on the HRIS project.

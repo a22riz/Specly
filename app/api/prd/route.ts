@@ -14,7 +14,7 @@ import { getSessionUser } from "@/lib/auth";
 import { buildPlanPrompt, buildSectionFromPlanPrompt, PRD_SECTIONS } from "@/lib/prompts";
 import { mapLimit } from "@/lib/concurrency";
 import { conversationText, extractContent, hasAnyContent, sectionsToWrite } from "@/lib/prd";
-import { parsePlan } from "@/lib/plan";
+import { draftSnapshot, parsePlan } from "@/lib/plan";
 
 type PrdBody = { projectId: number; force?: boolean };
 
@@ -137,6 +137,12 @@ export async function POST(request: Request) {
           });
         }
       });
+
+      // A full, uninterrupted draft reflects every current decision: record them so
+      // the editor can tell which later changes still need "Buat ulang".
+      if (!request.signal.aborted && written === toWrite.length && toWrite.length === PRD_SECTIONS.length) {
+        savePlan(body.projectId, { ...(getPlan(body.projectId) ?? currentPlan), draftedWith: draftSnapshot(currentPlan) });
+      }
 
       send("done", { totalSections: PRD_SECTIONS.length, written });
       controller.close();

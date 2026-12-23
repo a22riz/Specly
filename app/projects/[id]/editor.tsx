@@ -26,7 +26,7 @@ import { DecisionPanel } from "@/components/decision-panel";
 import { ReviewPanel, type ReviewSummary } from "@/components/review-panel";
 import { finishDiscoveryAction, saveSectionAction } from "@/app/actions";
 import type { Message, Project } from "@/lib/db";
-import type { Plan } from "@/lib/plan";
+import { pendingDecisions, type Plan } from "@/lib/plan";
 import { PRD_SECTIONS } from "@/lib/prompts";
 import { extractContent, shouldAutoRun } from "@/lib/prd";
 import { DISCOVERY_MAX, parseDiscoveryTurn } from "@/lib/discovery";
@@ -102,6 +102,8 @@ export function Editor({
   // Decision ids the latest review added, so the decision panel can mark them.
   const [newDecisionIds, setNewDecisionIds] = useState<string[]>([]);
 
+  // Decisions the PRD does not reflect yet; reviewing before "Buat ulang" only re-reports them.
+  const pending = pendingDecisions(planState);
   const hasContent = PRD_SECTIONS.some((s) => (sections[s.key] ?? "").trim());
   const doneCount = PRD_SECTIONS.filter((s) => progress[s.key] === "done").length;
   // Rough ETA: null until the first section lands (no rate to project from yet).
@@ -664,6 +666,9 @@ export function Editor({
               onClose={() => setReviewOpen(false)}
               onJumpToSection={jumpToSection}
               onJumpToDecisions={scrollToDecisions}
+              pendingCount={pending.length}
+              rebuilding={generating}
+              onRebuild={() => void runPrd(true)}
             />
           </div>
         )}
@@ -890,6 +895,8 @@ export function Editor({
             projectId={project.id}
             onRerun={() => void runPrd(true)}
             newIds={newDecisionIds}
+            pendingIds={pending.map((d) => d.id)}
+            onSaved={(decisions) => setPlanState((p) => (p ? { ...p, decisions } : p))}
           />
         )}
 

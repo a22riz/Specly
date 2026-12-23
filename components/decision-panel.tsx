@@ -40,6 +40,14 @@ function AiBadge() {
   );
 }
 
+function PendingBadge() {
+  return (
+    <Badge variant="outline" className="ml-2 align-middle text-muted-foreground">
+      Belum diterapkan
+    </Badge>
+  );
+}
+
 function NewBadge() {
   return (
     <Badge variant="default" className="ml-2 align-middle">
@@ -57,12 +65,18 @@ export function DecisionPanel({
   projectId,
   onRerun,
   newIds = [],
+  pendingIds = [],
+  onSaved,
 }: {
   plan: Plan | null;
   projectId: number;
   onRerun: () => void;
   /** Decisions the latest review added; marked so the user can find them. */
   newIds?: string[];
+  /** Decisions whose current choice the PRD does not reflect until "Buat ulang". */
+  pendingIds?: string[];
+  /** Called with the stored decisions after a save or an AI rewrite. */
+  onSaved?: (decisions: Decision[]) => void;
 }) {
   const [decisions, setDecisions] = useState<Decision[]>(() => plan?.decisions ?? []);
   // Remember free-text answers so switching to an option and back restores them.
@@ -110,6 +124,7 @@ export function DecisionPanel({
     setSaving(true);
     try {
       await saveDecisionsAction(projectId, decisions);
+      onSaved?.(decisions);
       setDirty(false);
       setSaved(true);
       toast.success("Keputusan disimpan.");
@@ -137,6 +152,7 @@ export function DecisionPanel({
       if (!res.ok || !j.decisions) throw new Error(j.error ?? "Gagal meminta perubahan");
       // The route already persisted via savePlan; mirror that, do not leave dirty.
       setDecisions(j.decisions);
+      onSaved?.(j.decisions);
       setInstruction("");
       setDirty(false);
       setSaved(true);
@@ -194,7 +210,7 @@ export function DecisionPanel({
                   <legend className="text-sm font-medium">
                     {d.label}
                     {isFromReview(d) && <AiBadge />}
-                    {newIds.includes(d.id) && <NewBadge />}
+                    {newIds.includes(d.id) ? <NewBadge /> : pendingIds.includes(d.id) && <PendingBadge />}
                   </legend>
                   {d.question && (
                     <p className="text-xs text-muted-foreground">{d.question}</p>
@@ -307,7 +323,7 @@ export function DecisionPanel({
                 <dt className="text-sm font-medium">
                   {d.label}
                   {isFromReview(d) && <AiBadge />}
-                  {newIds.includes(d.id) && <NewBadge />}
+                  {newIds.includes(d.id) ? <NewBadge /> : pendingIds.includes(d.id) && <PendingBadge />}
                 </dt>
                 <dd className="text-sm">{d.chosen}</dd>
                 <dd className="text-xs text-muted-foreground">Rekomendasi: {d.recommended}</dd>

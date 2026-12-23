@@ -31,6 +31,8 @@ export type Plan = {
   assumptions: Assumption[];
   terminology: Terminology;
   outline: Record<string, string>;
+  /** Decision id → chosen value the last full PRD draft used. Absent on older plans. */
+  draftedWith?: Record<string, string>;
 };
 
 export function emptyTerminology(): Terminology {
@@ -152,7 +154,31 @@ function normalizePlan(raw: unknown): Plan {
       : [],
     terminology: normalizeTerminology(o.terminology),
     outline,
+    ...(o.draftedWith && typeof o.draftedWith === "object"
+      ? {
+          draftedWith: Object.fromEntries(
+            Object.entries(o.draftedWith as Record<string, unknown>).map(([k, v]) => [k, str(v)]),
+          ),
+        }
+      : {}),
   };
+}
+
+/** The decisions a draft is about to use, recorded as `draftedWith` once it finishes. */
+export function draftSnapshot(plan: Plan): Record<string, string> {
+  return Object.fromEntries(plan.decisions.map((d) => [d.id, d.chosen]));
+}
+
+/**
+ * Decisions whose current choice the PRD does not reflect yet, so a review now
+ * would only report them again. Plans saved before `draftedWith` existed count
+ * just the review's own R<n> decisions, which are always added after a draft.
+ */
+export function pendingDecisions(plan: Plan | null): Decision[] {
+  if (!plan) return [];
+  const drafted = plan.draftedWith;
+  if (!drafted) return plan.decisions.filter((d) => /^R\d+$/.test(d.id));
+  return plan.decisions.filter((d) => drafted[d.id] !== d.chosen);
 }
 
 /**

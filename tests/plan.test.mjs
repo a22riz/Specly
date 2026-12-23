@@ -1,5 +1,5 @@
 import assert from "node:assert";
-import { parsePlan, minimalPlan, planText, mergeDecisions, normalizeDecisions } from "../lib/plan.ts";
+import { parsePlan, minimalPlan, planText, mergeDecisions, normalizeDecisions, pendingDecisions, draftSnapshot } from "../lib/plan.ts";
 import { PRD_SECTIONS, buildSectionFromPlanPrompt } from "../lib/prompts.ts";
 
 const valid = JSON.stringify({
@@ -135,3 +135,19 @@ const echoed = parsePlan(
   }),
 );
 assert.equal(echoed.decisions[0].chosen, "Tombol wa.me");
+
+// --- pendingDecisions / draftedWith ---
+const dec = (id, chosen) => ({ id, label: id, question: "", recommended: chosen, options: [chosen], chosen });
+const legacy = { ...minimalPlan(), decisions: [dec("D1", "a"), dec("R1", "b")] };
+assert.deepEqual(pendingDecisions(legacy).map((d) => d.id), ["R1"], "legacy plan: only review decisions are pending");
+assert.deepEqual(pendingDecisions(null), [], "no plan, nothing pending");
+
+const drafted = { ...legacy, draftedWith: draftSnapshot(legacy) };
+assert.deepEqual(pendingDecisions(drafted), [], "freshly drafted: nothing pending");
+const edited = { ...drafted, decisions: [dec("D1", "changed"), dec("R1", "b"), dec("R2", "c")] };
+assert.deepEqual(pendingDecisions(edited).map((d) => d.id), ["D1", "R2"], "changed and new decisions are pending");
+
+const roundTrip = parsePlan(JSON.stringify({ ...drafted, draftedWith: { D1: "a", R1: "b" } }));
+assert.deepEqual(roundTrip.draftedWith, { D1: "a", R1: "b" }, "parsePlan keeps draftedWith");
+assert.equal(parsePlan(valid).draftedWith, undefined, "absent draftedWith stays absent");
+console.log("pending OK");
